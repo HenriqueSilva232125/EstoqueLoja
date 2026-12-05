@@ -38,26 +38,34 @@ Abra [a lista de categorias](http://localhost:5080/Categorias), cadastre **Papel
 
 ## Testar a API no Postman
 
-Use `http://localhost:5080` como endereço base. Para POST e PUT, selecione **Body → raw → JSON**. Substitua `categoriaId` pelo ID de uma categoria existente. Use o ID devolvido pelo POST nas chamadas seguintes.
+Com a aplicação em execução, abra [Categorias](http://localhost:5080/Categorias). Se a lista estiver vazia, cadastre **Papelaria** com estoque mínimo **5**. Copie o número da coluna **ID** da categoria que deseja usar.
 
-| Método | Caminho | Resultado esperado |
+1. No Postman Desktop, clique em **Import** e selecione o arquivo [EstoqueLoja.postman_collection.json](EstoqueLoja.postman_collection.json) da raiz do projeto.
+2. Em **Collections**, clique em **Estoque de loja** e abra **Variables**. Preencha `categoriaId` com o número copiado da tela e salve. Deixe `produtoId` vazio. A coleção preenche esse campo com o ID que a API devolver ao cadastrar a caneta.
+3. Abra as requisições numeradas, na ordem abaixo, e clique em **Send** em cada uma. Confira o status ao lado da resposta.
+
+| Passo | Requisição | O que conferir |
 | --- | --- | --- |
-| GET | `/api/produtos` | 200 e uma lista JSON |
-| GET | `/api/produtos/{id}` | 200 com o produto ou 404 |
-| POST | `/api/produtos` | 201 com o produto e cabeçalho Location |
-| PUT | `/api/produtos/{id}` | 200 com o produto atualizado ou 404 |
-| DELETE | `/api/produtos/{id}` | 204 sem corpo ou 404 |
+| 1 | Listar produtos · GET | **200 OK**. Em um banco novo, a lista vazia `[]` é esperada. |
+| 2 | Cadastrar caneta · POST | **201 Created**. A resposta contém o ID da caneta e o nome da categoria selecionada. |
+| 3 | Consultar caneta · GET por ID | **200 OK** com os dados da caneta criada no passo 2. |
+| 4 | Alterar quantidade · PUT | **200 OK** com `quantidade` igual a `20`. |
+| 5 | Recusar quantidade negativa · POST | **400 Bad Request** com a mensagem de validação. |
+| 6 | Excluir caneta · DELETE | **204 No Content** e resposta vazia. |
+| 7 | Conferir exclusão · GET por ID | **404 Not Found**, pois a caneta foi excluída no passo anterior. |
 
-**POST** `/api/produtos`
+### Exemplos para envio manual
+
+Para montar as requisições manualmente, selecione **Body → raw → JSON**. Os exemplos abaixo usam uma categoria de ID `1`. Troque o valor de `categoriaId` pelo número que você copiou em **Categorias**.
+
+**POST** `http://localhost:5080/api/produtos`
 
 ```json
-{ "nome": "Caneta azul", "preco": 2.50, "quantidade": 12, "categoriaId": 1 }
+{ "nome": "Caneta de teste", "preco": 2.50, "quantidade": 12, "categoriaId": 1 }
 ```
 
-**PUT** `/api/produtos/{id}`
+**PUT** — copie a URL do cabeçalho `Location` da resposta do POST. Ela já termina com o ID do produto criado.
 
 ```json
-{ "nome": "Caneta azul", "preco": 2.75, "quantidade": 20, "categoriaId": 1 }
+{ "nome": "Caneta de teste", "preco": 2.50, "quantidade": 20, "categoriaId": 1 }
 ```
-
-Para verificar o tratamento de erros, repita o POST com quantidade `-1`. A resposta deve ser 400 com a mensagem de validação. Após excluir um produto, consulte o mesmo ID para obter 404.
