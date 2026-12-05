@@ -1,0 +1,16 @@
+@model CategoriaForm
+@{
+    var acao = ViewContext.RouteData.Values["action"]?.ToString();
+    ViewData["Title"] = (acao == "Criar" ? "Cadastrar" : "Editar") + " categoria";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="@acao" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post">
+    <div asp-validation-summary="All" role="alert"></div>
+    <label asp-for="Nome"></label>
+    <input asp-for="Nome" />
+    <label asp-for="Descricao"></label>
+    <textarea asp-for="Descricao"></textarea>
+    <label asp-for="EstoqueMinimo"></label>
+    <input asp-for="EstoqueMinimo" />
+    <div class="acoes"><button type="submit">Salvar</button><a asp-action="Index">Cancelar</a></div>
+</form>

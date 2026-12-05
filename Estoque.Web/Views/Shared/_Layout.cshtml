@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"] | Estoque de loja</title>
+<link rel="stylesheet" href="~/estoque.css">
+</head><body>
+<nav aria-label="Principal"><strong>Estoque de loja</strong><a asp-controller="Produtos" asp-action="Index">Produtos</a><a asp-controller="Categorias" asp-action="Index">Categorias</a></nav>
+<main>@RenderBody()</main>
+</body></html>
