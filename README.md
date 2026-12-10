@@ -2,7 +2,7 @@
 
 Trabalho prático individual de Desenvolvimento em C# e .NET Core (UNIPAM).
 
-**Integrante:** HENRIQUE SILVA AMORIM
+**Integrante:** HENRIQUE SILVA AMORIM/LUIS FELIPE SOUZA DE CARVALHO
 
 Uma categoria agrupa vários produtos. Cada produto pertence a uma categoria e tem preço e quantidade disponível. O estoque mínimo da categoria serve de referência para destacar produtos que precisam de reposição.
 
